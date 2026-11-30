@@ -15,6 +15,10 @@ function formatDate(dateStr: string) {
 import editorialExtrasData from "./editorial-extras.json";
 
 interface EditorialExtra {
+  /** 標題斷行：依序每一項為一行，合起來需與 post.title 相同 */
+  titleLines?: string[];
+  /** 摘要斷行：規則同 titleLines，合起來需與 post.excerpt 相同 */
+  excerptLines?: string[];
   insight?: string;
   compare?: {
     title: string;
@@ -38,8 +42,28 @@ export function BlogContent({ post }: { post: BlogPost }) {
         <header className={styles.hero}>
           <div className={styles["hero-inner"]}>
             <p className={styles.overline}>HUAYI / BUSINESS INSIGHTS</p>
-            <h1>{post.title}</h1>
-            {post.excerpt && <p className={styles.dek}>{post.excerpt}</p>}
+            <h1>
+              {extras?.titleLines && extras.titleLines.join("") === post.title
+                ? extras.titleLines.map((line, i) => (
+                    <span key={i}>
+                      {i > 0 && <br />}
+                      {line}
+                    </span>
+                  ))
+                : post.title}
+            </h1>
+            {post.excerpt && (
+              <p className={styles.dek}>
+                {extras?.excerptLines && extras.excerptLines.join("") === post.excerpt
+                  ? extras.excerptLines.map((line, i) => (
+                      <span key={i}>
+                        {i > 0 && <br />}
+                        {line}
+                      </span>
+                    ))
+                  : post.excerpt}
+              </p>
+            )}
             <div className={styles.meta}>
               <span className={styles.pill}>{post.category}</span>
               {dateLabel && <span>{dateLabel}</span>}
