@@ -28,6 +28,15 @@ const MOCK_POST = {
   author: "華翼品牌策略",
   cover_image: "/blog/brand-cash-flow/brand-cash-flow-cover.webp",
   published_at: "2026-11-30T21:00:00+08:00",
+  faq: [
+    { question: "品牌和現金流有什麼關係？", answer: "品牌會影響顧客願不願意付原價、先付款和再回購，這些都直接決定錢什麼時候進帳。定位清楚的品牌，比較能談訂金、預收與付款條件。" },
+    { question: "為什麼代工廠的現金流常常比較緊？", answer: "代工廠要先備料、先生產，貨款卻要等驗收和票期；加上品牌客戶有很多家代工廠可以選，降價、延長票期等條件往往由對方決定。" },
+    { question: "Costco 為什麼要先收會員費？", answer: "會員費在顧客還沒買任何東西前就入帳，讓好市多可以把商品毛利壓低，賺錢重心放在顧客願意預付的信任。以 2025 財年來看，會員費收入約 53 億美元，商品毛利率約 11%。" },
+    { question: "代工廠也能預收貨款嗎？", answer: "可以，前提是定位清楚、規則標準化。像健豪印刷提供直接付現與會員帳戶儲值兩種方式，儲值價格較低、有餘額才能扣款開印，等於用價差換到預收款。" },
+    { question: "代工轉自有品牌，現金流為什麼會先變差？", answer: "因為設計、包材、庫存、廣告都要先付，而市場回應需要時間。建議保留代工本業、分清楚投資與消耗，並先用預購或小批試賣驗證。" },
+    { question: "中小企業可以怎麼學 Costco 的預收模式？", answer: "不必做會員制，可以從訂金、預購、年度維護合約或儲值方案開始，前提是顧客信任你會履約。" },
+    { question: "品牌支出怎麼判斷是投資還是消耗？", answer: "能累積、能對應到定價、預收、回購或產品聚焦其中一項的是投資；花完就沒、也沒有追蹤的是消耗。" },
+  ],
 };
 
 function getContent(): string {
@@ -95,6 +104,18 @@ export default function BrandCashFlowPreview() {
 
             {article.laterChapters && (
               <div className={styles.prose} dangerouslySetInnerHTML={{ __html: article.laterChapters }} />
+            )}
+
+            {MOCK_POST.faq && MOCK_POST.faq.length > 0 && (
+              <section className={styles.faq} aria-labelledby="faq-title">
+                <h2 id="faq-title">常見問題</h2>
+                {MOCK_POST.faq.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
+              </section>
             )}
 
             {EXTRAS?.relatedLinks && EXTRAS.relatedLinks.length > 0 && (
