@@ -63,10 +63,6 @@
         }
       ]
     },
-    "featuredSourceUrls": [
-      "https://ec.ltn.com.tw/article/breakingnews/5476049",
-      "https://www.bnext.com.tw/article/90152/threads-posting-timing-2026"
-    ],
     "relatedLinks": [
       { "title": "華翼企業經營與品牌策略服務", "url": "/services/brand-strategy", "desc": "從經營問題出發，協助企業釐清定位，讓社群與品牌溝通指向同一個方向。" },
       { "title": "高大牧場｜80 年酪農品牌重塑", "url": "/works/gaoda-farm", "desc": "傳統產業如何透過品牌定位建立差異化？MUSE 銀獎案例。" }
