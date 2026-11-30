@@ -45,5 +45,31 @@
       { "title": "華翼品牌策略服務", "url": "/services/brand-strategy", "desc": "從企業經營問題出發，協助釐清市場定位與品牌溝通方向。" },
       { "title": "高大牧場｜80 年酪農品牌重塑", "url": "/works/gaoda-farm", "desc": "傳統產業如何透過品牌識別建立差異化？MUSE 銀獎案例。" }
     ]
+  },
+  "threads-low-follower-sme": {
+    "insight": "粉絲數決定有多少人看到你，品牌定位決定看到的人會不會來找你。",
+    "compare": {
+      "title": "同樣經營脆，兩種不同的目標",
+      "items": [
+        {
+          "mark": "追求流量",
+          "heading": "「這篇有多少人按讚？」",
+          "desc": "適合低單價、靠大量曝光成交的商品，粉絲數與觸及率是主要指標。"
+        },
+        {
+          "mark": "追求信任",
+          "heading": "「看到的人會不會來找我？」",
+          "desc": "適合高客單、需要信任的服務，私訊、預約與成交才是真正的指標。"
+        }
+      ]
+    },
+    "featuredSourceUrls": [
+      "https://ec.ltn.com.tw/article/breakingnews/5476049",
+      "https://www.bnext.com.tw/article/90152/threads-posting-timing-2026"
+    ],
+    "relatedLinks": [
+      { "title": "華翼企業經營與品牌策略服務", "url": "/services/brand-strategy", "desc": "從經營問題出發，協助企業釐清定位，讓社群與品牌溝通指向同一個方向。" },
+      { "title": "高大牧場｜80 年酪農品牌重塑", "url": "/works/gaoda-farm", "desc": "傳統產業如何透過品牌定位建立差異化？MUSE 銀獎案例。" }
+    ]
   }
 }
