@@ -45,5 +45,13 @@
       { "title": "華翼品牌策略服務", "url": "/services/brand-strategy", "desc": "從企業經營問題出發，協助釐清市場定位與品牌溝通方向。" },
       { "title": "高大牧場｜80 年酪農品牌重塑", "url": "/works/gaoda-farm", "desc": "傳統產業如何透過品牌識別建立差異化？MUSE 銀獎案例。" }
     ]
+  },
+  "brand-cash-flow": {
+    "insight": "品牌最實際的價值之一，是決定錢什麼時候進來、用誰的條件進來。",
+    "relatedLinks": [
+      { "title": "「再撐一年看看」，可能是做生意最貴的一句安慰話", "url": "/blog/business-survival", "desc": "從營業額、損益平衡、現金流與沉沒成本，重新思考企業經營決策。" },
+      { "title": "星巴克品牌定價權的警訊", "url": "/blog/starbucks-brand-pricing", "desc": "促銷與收費並行，品牌溢價還撐得住嗎？" },
+      { "title": "華翼企業經營與品牌策略服務", "url": "/services/brand-strategy", "desc": "從經營問題出發，協助企業釐清品牌定位與收款結構。" }
+    ]
   }
 }
