@@ -11,6 +11,7 @@ import { WorkCover } from "@/components/work-cover";
 import { safeJsonLd } from "@/lib/content-safety";
 import { getCanonicalSiteUrl } from "@/lib/site-url";
 import { CtaArrowIcon } from "@/components/cta-arrow-icon";
+import { MethodDiagram } from "@/components/method-diagram";
 
 export const revalidate = 60;
 
@@ -31,7 +32,6 @@ export default async function HomePage() {
 
   const heroImg = getImageById("hero-main");
   const challengeImg = getImageById("challenges-scene");
-  const methodImg = getImageById("method-flow");
   const aiImg = getImageById("ai-main");
   const ctaImg = getImageById("cta-bg");
   const teamAdam = getImageById("team-adam");
@@ -123,8 +123,12 @@ export default async function HomePage() {
             />
           </ScrollReveal>
           <ScrollReveal delay={0.1} className="hero-entrance">
-            <h1 className="mt-7 font-serif text-[2rem] font-semibold leading-[1.4] text-[var(--color-fg)] md:text-[3rem] lg:text-[3.6rem]">
-              從你最頭痛的那件事開始。
+            <h1 aria-label="從你最頭痛的那件事開始。" className="hero-title mt-7 font-serif text-[2rem] font-semibold leading-[1.4] text-[var(--color-fg)] md:text-[3rem] lg:text-[3.6rem]">
+              {Array.from("從你最頭痛的那件事開始。").map((ch, i) => (
+                <span key={i} aria-hidden="true" className="hero-char" style={{ ["--i" as string]: i }}>
+                  {ch}
+                </span>
+              ))}
             </h1>
             <p className="mt-4 max-w-[560px] text-[16px] leading-relaxed text-[var(--color-body)]">
               華翼從企業的經營痛點出發，透過 AI 導入、流程改善與品牌行銷，協助你找到最適合的解決路徑。
@@ -211,37 +215,13 @@ export default async function HomePage() {
       <Section>
         <SectionHeader label="METHODOLOGY" title="顧問方法" />
         <div className="mt-10">
-          <ScrollReveal>
-            <ImagePlaceholder
-              src={methodImg?.file}
-              alt={methodImg?.alt ?? ""}
-              aspect="21/9"
-              rounded="var(--radius-module)"
-            />
-          </ScrollReveal>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {[
-              { title: "診斷", desc: "找出真正要解決的問題，區分該外包、該內建、還是用 AI 取代" },
-              { title: "策略", desc: "設計可執行的方案，包含團隊編制、流程規劃與優先順序" },
-              { title: "執行", desc: "進場建置，帶著團隊實作與修正，直到能獨立運作" },
-            ].map((step, i) => (
-              <ScrollReveal key={step.title} delay={i * 0.1}>
-                <div className="text-center">
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="text-[2rem] font-light text-[var(--color-faint)]/40">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-serif text-[1.2rem] font-semibold text-[var(--color-fg)] md:text-[1.4rem]">
-                      {step.title}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-body)]">
-                    {step.desc}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+          <MethodDiagram
+            steps={[
+              { title: "診斷", en: "DIAGNOSE", desc: "找出真正要解決的問題，區分該外包、該內建、還是用 AI 取代", points: ["經營痛點盤點", "外包／內建判斷", "AI 切入點"] },
+              { title: "策略", en: "STRATEGY", desc: "設計可執行的方案，包含團隊編制、流程規劃與優先順序", points: ["團隊編制", "流程規劃", "優先順序"] },
+              { title: "執行", en: "EXECUTE", desc: "進場建置，帶著團隊實作與修正，直到能獨立運作", points: ["駐點建置", "實作與修正", "交接撤場"] },
+            ]}
+          />
         </div>
       </Section>
 

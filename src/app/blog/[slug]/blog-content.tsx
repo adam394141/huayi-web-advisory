@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { BlogPost } from "@/lib/content";
 import { partitionContent } from "./partition-content";
 import styles from "./editorial.module.css";
+import { Clauses } from "@/components/clauses";
+import { clauseHeadingsInHtml } from "@/lib/cjk-clauses";
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("zh-TW", {
@@ -50,7 +52,7 @@ export function BlogContent({ post }: { post: BlogPost }) {
                       {line}
                     </span>
                   ))
-                : post.title}
+                : <Clauses text={post.title} />}
             </h1>
             {post.excerpt && (
               <p className={styles.dek}>
@@ -61,7 +63,7 @@ export function BlogContent({ post }: { post: BlogPost }) {
                         {line}
                       </span>
                     ))
-                  : post.excerpt}
+                  : <Clauses text={post.excerpt} />}
               </p>
             )}
             <div className={styles.meta}>
@@ -94,7 +96,7 @@ export function BlogContent({ post }: { post: BlogPost }) {
             {article && (
               <>
                 <div className={styles["lead-rule"]} aria-hidden="true" />
-                <div className={styles.intro} dangerouslySetInnerHTML={{ __html: article.intro }} />
+                <div className={styles.intro} dangerouslySetInnerHTML={{ __html: clauseHeadingsInHtml(article.intro) }} />
 
                 {extras?.insight && (
                   <aside className={styles.insight} aria-label="本篇核心觀點">
@@ -103,7 +105,7 @@ export function BlogContent({ post }: { post: BlogPost }) {
                   </aside>
                 )}
 
-                <div className={styles.prose} dangerouslySetInnerHTML={{ __html: article.firstChapter }} />
+                <div className={styles.prose} dangerouslySetInnerHTML={{ __html: clauseHeadingsInHtml(article.firstChapter) }} />
 
                 {extras?.compare && (
                   <aside className={styles.compare} aria-label={extras.compare.title}>
@@ -121,7 +123,7 @@ export function BlogContent({ post }: { post: BlogPost }) {
                 )}
 
                 {article.laterChapters && (
-                  <div className={styles.prose} dangerouslySetInnerHTML={{ __html: article.laterChapters }} />
+                  <div className={styles.prose} dangerouslySetInnerHTML={{ __html: clauseHeadingsInHtml(article.laterChapters) }} />
                 )}
               </>
             )}
@@ -131,7 +133,7 @@ export function BlogContent({ post }: { post: BlogPost }) {
                 <h2 id="faq-title">常見問題</h2>
                 {post.faq.map((item) => (
                   <details key={item.question}>
-                    <summary>{item.question}</summary>
+                    <summary><Clauses text={item.question} /></summary>
                     <p>{item.answer}</p>
                   </details>
                 ))}
