@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import type { Work } from "@/lib/content";
+import { Clauses } from "@/components/clauses";
+import { clauseHeadingsInHtml } from "@/lib/cjk-clauses";
 
 export function WorkDetail({
   work,
@@ -41,12 +43,12 @@ export function WorkDetail({
           </span>
 
           <h1 className="mt-6 font-serif text-[1.8rem] font-semibold leading-tight text-[var(--color-fg)] md:text-[2.4rem]">
-            {work.title}
+            <Clauses text={work.title} />
           </h1>
 
           {work.description && (
             <p className="mt-6 text-[15px] leading-relaxed text-[var(--color-body)]">
-              {work.description}
+              <Clauses text={work.description} />
             </p>
           )}
 
@@ -55,7 +57,7 @@ export function WorkDetail({
         {work.content && (
           <div
             className="work-prose mt-10"
-            dangerouslySetInnerHTML={{ __html: work.content }}
+            dangerouslySetInnerHTML={{ __html: clauseHeadingsInHtml(work.content) }}
           />
         )}
 

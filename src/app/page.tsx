@@ -217,9 +217,9 @@ export default async function HomePage() {
         <div className="mt-10">
           <MethodDiagram
             steps={[
-              { title: "診斷", desc: "找出真正要解決的問題，區分該外包、該內建、還是用 AI 取代" },
-              { title: "策略", desc: "設計可執行的方案，包含團隊編制、流程規劃與優先順序" },
-              { title: "執行", desc: "進場建置，帶著團隊實作與修正，直到能獨立運作" },
+              { title: "診斷", en: "DIAGNOSE", desc: "找出真正要解決的問題，區分該外包、該內建、還是用 AI 取代", points: ["經營痛點盤點", "外包／內建判斷", "AI 切入點"] },
+              { title: "策略", en: "STRATEGY", desc: "設計可執行的方案，包含團隊編制、流程規劃與優先順序", points: ["團隊編制", "流程規劃", "優先順序"] },
+              { title: "執行", en: "EXECUTE", desc: "進場建置，帶著團隊實作與修正，直到能獨立運作", points: ["駐點建置", "實作與修正", "交接撤場"] },
             ]}
           />
         </div>

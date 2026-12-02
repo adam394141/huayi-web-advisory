@@ -2,13 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import { shouldAnimate } from "@/lib/motion";
+import { Clauses } from "@/components/clauses";
 
 /**
- * 顧問方法圖（取代 /home/method.svg 靜態圖）。
- * 捲入畫面時：外框弧線描繪 → 診斷點亮 → 金線延伸 → 策略點亮 → 金線延伸 → 執行點亮 → 節點呼吸。
- * 純 SVG + CSS，無外部套件。預設渲染為完成狀態，減少動態 / 無 JS 時直接顯示完整圖。
+ * 顧問方法：三階段流程 + 終點「團隊獨立運作」。
+ * 捲入畫面時：金線由左往右推進，依序點亮三個節點與卡片，最後亮起終點；之後一顆光點沿金線循環。
+ * 純 HTML/CSS + IntersectionObserver，無外部套件。預設渲染完成狀態，減少動態時直接顯示。
  */
-type Step = { title: string; desc: string };
+type Step = { title: string; en: string; desc: string; points: string[] };
+
+const ICONS = [
+  // 診斷：放大鏡
+  <g key="d"><circle cx="22" cy="22" r="11" /><path d="m30 30 9 9" /></g>,
+  // 策略：藍圖格
+  <g key="s"><rect x="10" y="12" width="28" height="24" rx="2" /><path d="M10 22h28M24 12v24" /></g>,
+  // 執行：勾
+  <g key="e"><path d="m12 25 8 8 16-18" /></g>,
+];
 
 export function MethodDiagram({ steps }: { steps: Step[] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -25,66 +35,50 @@ export function MethodDiagram({ steps }: { steps: Step[] }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.3 },
     );
     observer.observe(el);
     return () => { cancelAnimationFrame(arm); observer.disconnect(); };
   }, []);
 
   return (
-    <div
-      ref={ref}
-      data-state={state}
-      className="method-diagram"
-    >
-      <div className="overflow-hidden rounded-[var(--radius-module)] bg-[var(--color-surface)]">
-      <svg viewBox="0 0 1400 600" fill="none" role="img" aria-label="華翼顧問方法流程：診斷、策略、執行" className="block h-auto w-full">
-        <path className="md-arc" pathLength={1} d="M300 300C500 80 900 80 1100 300" stroke="#E0DDD5" />
-        <path className="md-arc" pathLength={1} d="M300 300C500 520 900 520 1100 300" stroke="#E0DDD5" />
-        <path className="md-line md-line-1" pathLength={1} d="M300 300H700" stroke="#D4A000" strokeWidth={2} />
-        <path className="md-line md-line-2" pathLength={1} d="M700 300H1100" stroke="#D4A000" strokeWidth={2} />
+    <div ref={ref} data-state={state} className="method">
+      <div className="method-board">
+        <div className="method-track" aria-hidden="true">
+          <span className="method-track-fill" />
+          <span className="method-comet" />
+        </div>
 
-        {[300, 700, 1100].map((cx, i) => (
-          <g key={cx} className={`md-node md-node-${i + 1}`} style={{ transformOrigin: `${cx}px 300px` }}>
-            <circle cx={cx} cy={300} r={104} fill="#FDFCFA" stroke="#D4A000" strokeWidth={2} />
-          </g>
-        ))}
+        <ol className="method-steps">
+          {steps.map((step, i) => (
+            <li key={step.title} className="method-step" style={{ ["--n" as string]: i }}>
+              <div className="method-node" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
+                  {ICONS[i]}
+                </svg>
+              </div>
+              <div className="method-card">
+                <p className="method-num">{String(i + 1).padStart(2, "0")}</p>
+                <p className="method-en">{step.en}</p>
+                <h3 className="method-title">{step.title}</h3>
+                <p className="method-desc"><Clauses text={step.desc} /></p>
+                <ul className="method-points">
+                  {step.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
 
-        <g stroke="#1A1A1A" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round">
-          <g className="md-icon md-icon-1">
-            <circle cx="290" cy="286" r="30" />
-            <path d="m313 310 28 28" />
-          </g>
-          <g className="md-icon md-icon-2">
-            <path d="M665 330V266h70v64h-70Zm0-40h70m-35-24v64" />
-          </g>
-          <g className="md-icon md-icon-3">
-            <path d="m1073 301 20 20 36-46" />
-            <path d="M1070 347h60" />
-          </g>
-        </g>
-
-        <g fill="#FFBF00">
-          <circle className="md-dot md-dot-1" cx="500" cy="300" r="6" style={{ transformOrigin: "500px 300px" }} />
-          <circle className="md-dot md-dot-2" cx="900" cy="300" r="6" style={{ transformOrigin: "900px 300px" }} />
-        </g>
-      </svg>
-      </div>
-
-      <div className="mt-10 grid gap-8 md:grid-cols-3">
-        {steps.map((step, i) => (
-          <div key={step.title} className={`md-step md-step-${i + 1} text-center`}>
-            <div className="flex items-center justify-center gap-3">
-              <span className="text-[2rem] font-light text-[var(--color-faint)]/40">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="font-serif text-[1.2rem] font-semibold text-[var(--color-fg)] md:text-[1.4rem]">
-                {step.title}
-              </span>
-            </div>
-            <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-body)]">{step.desc}</p>
-          </div>
-        ))}
+        <div className="method-goal">
+          <span className="method-goal-dot" aria-hidden="true" />
+          <p>
+            <span className="method-goal-label">GOAL</span>
+            團隊能獨立運作，華翼建好就撤場
+          </p>
+        </div>
       </div>
     </div>
   );
