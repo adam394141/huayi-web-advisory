@@ -45,9 +45,9 @@ export function ScrollReveal({ children, className, delay = 0 }: ScrollRevealPro
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "none" : "translateY(18px)",
+        transform: visible ? "none" : "translateY(10px)",
         transition: visible
-          ? `opacity 0.95s cubic-bezier(0.23,1,0.32,1) ${delay}s, transform 0.95s cubic-bezier(0.23,1,0.32,1) ${delay}s`
+          ? `opacity 0.7s cubic-bezier(0.23,1,0.32,1) ${delay}s, transform 0.7s cubic-bezier(0.23,1,0.32,1) ${delay}s`
           : "none",
       }}
     >

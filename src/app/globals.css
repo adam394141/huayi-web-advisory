@@ -159,6 +159,43 @@ html[data-motion="reduce"] *:not([data-chat-btn]), html[data-motion="reduce"] *:
   html:not([data-motion="force"]) .hero-entrance { opacity: 1 !important; transform: none !important; }
 }
 
+/* ── 首頁重點動態（2026-12）：只在三個時刻出力，其餘進場放輕 ── */
+/* 1. 開場後主標逐字浮現 */
+.hero-char { display: inline-block; transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i) * 55ms + 150ms); }
+html[data-intro="playing"] .hero-char { opacity: 0; transform: translateY(.45em); transition-delay: 0ms; }
+
+/* 2. 顧問方法：弧線描繪 → 三節點依金線依序點亮 */
+.method-diagram[data-state="armed"] .md-arc,
+.method-diagram[data-state="armed"] .md-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.method-diagram[data-state="armed"] .md-node,
+.method-diagram[data-state="armed"] .md-icon,
+.method-diagram[data-state="armed"] .md-dot,
+.method-diagram[data-state="armed"] .md-step { opacity: 0; }
+.method-diagram[data-state="in"] .md-arc,
+.method-diagram[data-state="in"] .md-line { stroke-dasharray: 1; animation: md-draw 1.4s var(--ease-out) both; }
+.method-diagram[data-state="in"] .md-line { animation-duration: .7s; animation-timing-function: cubic-bezier(.65,0,.35,1); }
+.method-diagram[data-state="in"] .md-line-1 { animation-delay: .55s; }
+.method-diagram[data-state="in"] .md-line-2 { animation-delay: 1.45s; }
+.method-diagram[data-state="in"] .md-node { animation: md-pop .6s cubic-bezier(.34,1.56,.64,1) both; }
+.method-diagram[data-state="in"] .md-node-1 { animation-delay: .1s; }
+.method-diagram[data-state="in"] .md-node-2 { animation-delay: 1.15s; }
+.method-diagram[data-state="in"] .md-node-3 { animation-delay: 2.05s; }
+.method-diagram[data-state="in"] .md-icon { animation: md-fade .5s ease both; }
+.method-diagram[data-state="in"] .md-icon-1 { animation-delay: .4s; }
+.method-diagram[data-state="in"] .md-icon-2 { animation-delay: 1.45s; }
+.method-diagram[data-state="in"] .md-icon-3 { animation-delay: 2.35s; }
+.method-diagram[data-state="in"] .md-dot { animation: md-fade .3s ease both, node-pulse 2.4s ease-in-out infinite; }
+.method-diagram[data-state="in"] .md-dot-1 { animation-delay: .9s, 2.8s; }
+.method-diagram[data-state="in"] .md-dot-2 { animation-delay: 1.8s, 3.2s; }
+.method-diagram[data-state="in"] .md-step { animation: md-rise .7s var(--ease-out) both; }
+.method-diagram[data-state="in"] .md-step-1 { animation-delay: .35s; }
+.method-diagram[data-state="in"] .md-step-2 { animation-delay: 1.4s; }
+.method-diagram[data-state="in"] .md-step-3 { animation-delay: 2.3s; }
+@keyframes md-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes md-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes md-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes md-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
 /* ── 作品案例內文排版 ── */
 .work-prose {
   font-size: 16px;
