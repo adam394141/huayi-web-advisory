@@ -133,7 +133,7 @@ export function BlogContent({ post }: { post: BlogPost }) {
                 <h2 id="faq-title">常見問題</h2>
                 {post.faq.map((item) => (
                   <details key={item.question}>
-                    <summary><Clauses text={item.question} /></summary>
+                    <summary><span><Clauses text={item.question} /></span></summary>
                     <p>{item.answer}</p>
                   </details>
                 ))}
