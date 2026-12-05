@@ -77,5 +77,27 @@
       { "title": "華翼企業經營與品牌策略服務", "url": "/services/brand-strategy", "desc": "從經營問題出發，協助企業釐清定位，讓社群與品牌溝通指向同一個方向。" },
       { "title": "高大牧場｜80 年酪農品牌重塑", "url": "/works/gaoda-farm", "desc": "傳統產業如何透過品牌定位建立差異化？MUSE 銀獎案例。" }
     ]
+  },
+  "brand-evolution-weijung": {
+    "insight": "好的品牌進化，不是全部推翻，而是分清楚哪些要留、哪些要換。",
+    "compare": {
+      "title": "同樣是改商標，兩種不同的出發點",
+      "items": [
+        {
+          "mark": "只換外觀",
+          "heading": "「舊了，換個新的吧」",
+          "desc": "只改字體和顏色，企業做的事、說的話都沒變，換完很快又覺得不對。"
+        },
+        {
+          "mark": "跟著階段進化",
+          "heading": "「我們現在是誰？」",
+          "desc": "從經營的轉折出發，留下企業的根，換掉跟不上現在的表現方式。"
+        }
+      ]
+    },
+    "relatedLinks": [
+      { "title": "高大牧場｜80 年酪農品牌重塑", "url": "/works/gaoda-farm", "desc": "保留讓人信任的歷史，換掉不再代表現在的外衣。MUSE 銀獎案例。" },
+      { "title": "華翼企業經營與品牌策略服務", "url": "/services/brand-strategy", "desc": "在每一個轉型階段，重新釐清品牌定位。" }
+    ]
   }
 }
