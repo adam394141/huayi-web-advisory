@@ -77,5 +77,19 @@
       { "title": "華翼企業經營與品牌策略服務", "url": "/services/brand-strategy", "desc": "從經營問題出發，協助企業釐清定位，讓社群與品牌溝通指向同一個方向。" },
       { "title": "高大牧場｜80 年酪農品牌重塑", "url": "/works/gaoda-farm", "desc": "傳統產業如何透過品牌定位建立差異化？MUSE 銀獎案例。" }
     ]
+  },
+  "ai-agent-comparison-2026": {
+    "insight": "五個 AI agent 的技術差距會越來越小，真正拉開差距的是你怎麼交代它。",
+    "compare": {
+      "title": "同樣是 AI agent，兩種做事方式",
+      "items": [
+        { "mark": "用你的帳號", "heading": "「我幫你處理」", "desc": "Muse、Dots、Grok Bot、Claude Duet：連上你的信箱與 App，以你的名義整理、草擬、追蹤。" },
+        { "mark": "用自己的身分", "heading": "「我替你出面」", "desc": "Manus Cue：每個 agent 有自己的電話、信箱與錢包，直接對外聯絡、接電話。" }
+      ]
+    },
+    "relatedLinks": [
+      { "title": "華翼 AI 應用與企業內訓服務", "url": "/services/ai", "desc": "從營運流程出發，規劃哪些工作適合交給 AI，再帶團隊實際用起來。" },
+      { "title": "華翼企業經營與品牌策略服務", "url": "/services/brand-strategy", "desc": "先把定位釐清，AI 才知道該用什麼口氣替你說話。" }
+    ]
   }
 }
