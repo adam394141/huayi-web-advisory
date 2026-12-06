@@ -28,7 +28,7 @@ export default function BrandEvolutionPreview() {
     excerpt: "企業會長大，品牌也要跟著進化。從一面老字號企業的商標牆出發，談企業在業務轉變、二代接班與市場改變時，品牌該留下什麼、換掉什麼，以及品牌進化的正確順序。",
     content: cleanContent(raw),
     category: "品牌策略",
-    cover_image: "/blog/brand-evolution/brand-evolution-cover.webp",
+    cover_image: "/blog/brand-evolution/brand-evolution-cover-process.webp",
     author: "華翼品牌策略",
     faq: FAQ,
     status: "draft",
