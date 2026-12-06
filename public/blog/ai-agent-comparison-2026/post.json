@@ -1,0 +1,42 @@
+{
+  "title": "5 大個人 AI Agent 比較：Muse、Dots、Grok Bot、Claude Duet、Manus Cue 怎麼選？",
+  "slug": "ai-agent-comparison-2026",
+  "seo_title": "2026 AI Agent 比較：Muse、Dots、Grok Bot、Claude Duet、Manus Cue 怎麼選？",
+  "seo_description": "五大個人 AI agent 一次看懂：誰住在 ChatGPT 裡、誰有自己的電話號碼、哪些台灣現在就能用。華翼品牌策略從中小企業角度，教你選對第一個 AI 代理人。",
+  "excerpt": "Muse、Dots、Grok Bot、Claude Duet、Manus Cue 都是會主動做事的 AI agent。一張表看懂差別，再從中小企業的角度選對第一個。",
+  "category": "AI 應用",
+  "author": "華翼品牌策略",
+  "published_at": "2026-12-06T12:00:00+08:00",
+  "cover_image": "/blog/ai-agent-comparison-2026/ai-agent-comparison-cover.webp",
+  "og_image": "/blog/ai-agent-comparison-2026/ai-agent-comparison-cover.webp",
+  "tags": ["AI agent 比較", "AI 代理人", "Claude Duet", "ChatGPT Dots", "Meta Muse", "Grok Bot", "Manus Cue", "AI agent 推薦"],
+  "faq": [
+    {
+      "question": "AI agent 和 ChatGPT 有什麼不一樣？",
+      "answer": "ChatGPT 聊天要你開口才會動；AI agent 會在雲端持續工作，主動盯你的 App、有事才通知你。OpenAI 的 Dots 就是把 agent 功能加進 ChatGPT。"
+    },
+    {
+      "question": "台灣現在能用哪一個？",
+      "answer": "已訂 ChatGPT Plus 的人，12 月 2 日起就能直接用 Dots；想免費開始的話，可以試 Manus Cue，有繁中官網和 iOS、Android、macOS App，目前僅限邀請加入，邀請碼：EQJMA。Claude Duet 仍限美國，Meta Muse 也還沒開放台灣。"
+    },
+    {
+      "question": "讓 AI agent 幫我付款安全嗎？",
+      "answer": "五家都設有付款前確認的機制，Cue 也可以設預算上限。但產品都還很新，建議先讓它做資料整理、草稿、追蹤，付款等熟悉後再開。"
+    },
+    {
+      "question": "中小企業應該先導入哪一個？",
+      "answer": "先看公司日常工作活在哪個平台，再看最花時間的是哪一塊。工具跟著需求走，不要反過來。"
+    }
+  ],
+  "sources": [
+    { "title": "Introducing Claude Duet（Anthropic）", "url": "https://www.claude.com/resources/articles/claude-duet" },
+    { "title": "Cue by Manus 官網", "url": "https://cue.im/zh-tw" },
+    { "title": "OpenAI just made ChatGPT Dots way more affordable（9to5Mac，2026-12-02）", "url": "https://9to5mac.com/2026/12/02/openai-just-made-chatgpt-dots-way-more-affordable-while-vastly-expanding-availability/" },
+    { "title": "Grok Bot Pricing（CellCog）", "url": "https://cellcog.ai/blog/grok-bot-pricing/" },
+    { "title": "Meta Muse pricing and availability（Multilogin）", "url": "https://multilogin.com/blog/facebook-ai-agent-review-meta-muse-ai-features-pricing-and-limits/" },
+    { "title": "Always-on AI agents comparison（AIMultiple）", "url": "https://aimultiple.com/always-on-agents" },
+    { "title": "Dots vs Muse vs Grok Bot（Capital and Compute）", "url": "https://capitalandcompute.net/md/dots-vs-muse-vs-grok-bot.md" },
+    { "title": "Manus 2.0 and Cue（AI TL;DR）", "url": "https://ai-tldr.dev/releases/manus-2-0-cue/" },
+    { "title": "Cue by Manus（App Store）", "url": "https://apps.apple.com/us/app/cue-by-manus/id6808613358" }
+  ]
+}
