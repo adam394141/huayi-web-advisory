@@ -28,6 +28,8 @@ interface EditorialExtra {
   };
   featuredSourceUrls?: string[];
   relatedLinks?: Array<{ title: string; url: string; desc: string }>;
+  /** 封面圖出處：整張引用外部圖片時必填 */
+  coverCredit?: { author: string; sourceName: string; sourceUrl: string; license: string; licenseUrl?: string };
 }
 
 const EDITORIAL_EXTRAS = editorialExtrasData as Record<string, EditorialExtra>;
@@ -75,6 +77,15 @@ export function BlogContent({ post }: { post: BlogPost }) {
             {post.cover_image && (
               <figure className={styles["hero-cover"]}>
                 <img src={post.cover_image} alt={post.title} loading="eager" decoding="async" />
+                {extras?.coverCredit && (
+                  <figcaption className={styles["cover-credit"]}>
+                    圖片出處：{extras.coverCredit.author}／
+                    <a href={extras.coverCredit.sourceUrl} target="_blank" rel="noopener noreferrer">{extras.coverCredit.sourceName}</a>
+                    ，{extras.coverCredit.licenseUrl
+                      ? <a href={extras.coverCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{extras.coverCredit.license}</a>
+                      : extras.coverCredit.license}
+                  </figcaption>
+                )}
               </figure>
             )}
           </div>

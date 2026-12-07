@@ -91,5 +91,20 @@
       { "title": "華翼 AI 應用與企業內訓服務", "url": "/services/ai", "desc": "從營運流程出發，規劃哪些工作適合交給 AI，再帶團隊實際用起來。" },
       { "title": "華翼企業經營與品牌策略服務", "url": "/services/brand-strategy", "desc": "先把定位釐清，AI 才知道該用什麼口氣替你說話。" }
     ]
+  },
+  "kuokuang-brand-lessons": {
+    "insight": "招牌記住的是過去，顧客買單的是今天。老字號的價值，來自一次又一次兌現的承諾。",
+    "compare": {
+      "title": "同一塊招牌，兩個年代的做法",
+      "items": [
+        { "mark": "獨占年代", "heading": "「全台只有我們」", "desc": "路網、車型、隨車服務一起到位，品牌靠規模與體驗建立權威感。" },
+        { "mark": "轉型年代", "heading": "「選對主場，做到承諾」", "desc": "整併路線、與同業合作、加碼招募駕駛，把資源集中在最有勝算的地方。" }
+      ]
+    },
+    "relatedLinks": [
+      { "title": "高大牧場｜80 年酪農品牌重塑", "url": "/works/gaoda-farm", "desc": "老字號如何重新定位：華翼從品牌策略到包裝設計的完整案例，2026 MUSE 銀獎。" },
+      { "title": "華翼企業經營與品牌策略服務", "url": "/services/brand-strategy", "desc": "從產、銷、人、發、財看全局，替老字號找出下一個主場。" }
+    ],
+    "coverCredit": { "author": "玄史生", "sourceName": "Wikimedia Commons", "sourceUrl": "https://commons.wikimedia.org/wiki/File:TMTC_FA-986_left_side_20151129.jpg", "license": "CC0" }
   }
 }
